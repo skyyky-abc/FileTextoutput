@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GitHubテキスト取得ツール</title>
+</head>
+<body>
+
+<h2>GitHubテキスト取得ツール🔥</h2>
+
+<button onclick="loadText()">読み込む</button>
+
+<pre id="output">ここに表示されるよ</pre>
+
+<script>
+function loadText() {
+  fetch("https://raw.githubusercontent.com/ユーザー名/リポジトリ名/main/data.txt")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("output").textContent = data;
+    })
+    .catch(err => {
+      document.getElementById("output").textContent = "エラー発生😢";
+    });
+}
+</script>
+
+</body>
+</html>
